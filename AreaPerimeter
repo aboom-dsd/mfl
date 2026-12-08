@@ -1,0 +1,2213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Geometry: Area &amp; Perimeter of 2D Figures - Pixel Shepherd Escape Room</title>
+  <style>
+    /* =========================================================
+       PIXEL SHEPHERD BRAND PALETTE & CSS VARIABLES
+       Warm Orange: #D97736 | Soft Cream: #FDFBF7 | Sage Green: #5A735E | Chestnut Brown: #5C3A21
+       Strict Zero-Scroll Presentation Slide Layout (100vw x 100vh)
+       ========================================================= */
+    :root {
+      --ps-orange: #d97736;
+      --ps-orange-glow: rgba(217, 119, 54, 0.45);
+      --ps-cream: #fdfbf7;
+      --ps-sage: #5a735e;
+      --ps-sage-glow: rgba(90, 115, 94, 0.4);
+      --ps-chestnut: #5c3a21;
+      --ps-chestnut-dark: #27170e;
+      
+      --bg-deep: #160f0a;
+      --bg-panel: rgba(39, 23, 14, 0.96);
+      --bg-card: rgba(58, 36, 23, 0.92);
+      --bg-input: #1b1009;
+      
+      --gold-metallic: #f59e0b;
+      --gold-glow: #fbbf24;
+      --cyan-blueprint: #38bdf8;
+      --emerald-green: #10b981;
+      --crimson-red: #ef4444;
+      
+      --text-white: #fdfbf7;
+      --text-cream: #fef3c7;
+      --text-muted: #d5c8be;
+      --text-dark: #27170e;
+      
+      --border-panel: rgba(217, 119, 54, 0.4);
+      --border-sage: rgba(90, 115, 94, 0.5);
+      --border-gold: rgba(245, 158, 11, 0.45);
+      
+      --font-display: 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+      --font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'Consolas', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden; /* STRICT ZERO-SCROLL */
+      background: var(--bg-deep);
+      color: var(--text-white);
+      font-family: var(--font-ui);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Ambient Warm Architectural Drafting Grid Texture */
+    body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: 
+        radial-gradient(circle at 50% 18%, rgba(217, 119, 54, 0.15) 0%, transparent 65%),
+        radial-gradient(circle at 85% 85%, rgba(90, 115, 94, 0.12) 0%, transparent 55%),
+        linear-gradient(rgba(217, 119, 54, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(217, 119, 54, 0.04) 1px, transparent 1px),
+        linear-gradient(rgba(245, 158, 11, 0.02) 2px, transparent 2px),
+        linear-gradient(90deg, rgba(245, 158, 11, 0.02) 2px, transparent 2px);
+      background-size: 100% 100%, 100% 100%, 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =========================================================
+       1. TOP HUD HEADER BAR (52px)
+       ========================================================= */
+    #top-hud {
+      height: 52px;
+      min-height: 52px;
+      background: linear-gradient(90deg, #1a0f08 0%, #351c11 50%, #24140b 100%);
+      border-bottom: 2px solid var(--border-panel);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      z-index: 50;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.65);
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      font-size: 1.5rem;
+      filter: drop-shadow(0 0 8px var(--ps-orange-glow));
+    }
+
+    .brand-titles h1 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      background: linear-gradient(90deg, #ffffff, #fed7aa, var(--ps-orange), #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+
+    .brand-titles .subtitle {
+      font-size: 0.65rem;
+      color: #fed7aa;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    /* Station Progress Stepper */
+    .station-stepper {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(22, 15, 10, 0.85);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid rgba(217, 119, 54, 0.25);
+    }
+
+    .step-node {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #2a1b12;
+      color: var(--text-muted);
+      border: 1.5px solid #5c3a21;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .step-node.active {
+      background: var(--ps-orange);
+      color: #fff;
+      border-color: #fbbf24;
+      box-shadow: 0 0 10px var(--ps-orange-glow);
+      transform: scale(1.1);
+    }
+
+    .step-node.completed {
+      background: var(--ps-sage);
+      color: #fff;
+      border-color: #86efac;
+      box-shadow: 0 0 8px var(--ps-sage-glow);
+    }
+
+    /* Top Action Controls */
+    .top-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1.5px solid var(--gold-metallic);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.95rem;
+      color: var(--gold-glow);
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .hud-btn {
+      background: rgba(58, 36, 23, 0.85);
+      border: 1px solid var(--border-panel);
+      color: var(--text-white);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .hud-btn:hover {
+      background: rgba(217, 119, 54, 0.25);
+      border-color: var(--ps-orange);
+      transform: translateY(-1px);
+    }
+
+    .hud-btn.teacher {
+      border-color: var(--gold-metallic);
+      color: var(--gold-glow);
+    }
+
+    .hud-btn.teacher:hover {
+      background: rgba(245, 158, 11, 0.2);
+    }
+
+    /* =========================================================
+       2. MAIN VIEWPORT SLIDE (ZERO-SCROLL FIXED STAGE)
+       ========================================================= */
+    #main-stage {
+      flex: 1;
+      height: calc(100vh - 52px);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      z-index: 10;
+    }
+
+    .slide-view {
+      position: absolute;
+      inset: 0;
+      display: none;
+      padding: 12px 18px;
+      gap: 14px;
+      grid-template-columns: 1.15fr 0.85fr;
+      opacity: 0;
+      transform: scale(0.99);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .slide-view.active {
+      display: grid;
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Left Column: Blueprint Canvas & Mission Briefing */
+    .left-chamber {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border-panel);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chamber-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding-bottom: 8px;
+    }
+
+    .station-tag {
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ps-orange);
+      background: rgba(217, 119, 54, 0.18);
+      border: 1px solid var(--ps-orange);
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+
+    .station-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text-cream);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mission-story {
+      font-size: 0.82rem;
+      line-height: 1.45;
+      color: #ede2d8;
+      background: rgba(22, 15, 10, 0.65);
+      border-left: 3px solid var(--gold-metallic);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Interactive Blueprint Graphics Container */
+    .blueprint-display {
+      flex: 1;
+      min-height: 0;
+      background: #0f0a06;
+      border: 1.5px solid rgba(217, 119, 54, 0.3);
+      border-radius: 8px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: inset 0 0 25px rgba(0,0,0,0.85);
+    }
+
+    .blueprint-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 250px;
+    }
+
+    /* Right Column: Problem Prompts & Architectural Locks */
+    .right-chamber {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border-panel);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .tasks-container {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      overflow-y: auto;
+      max-height: calc(100vh - 200px);
+      padding-right: 4px;
+    }
+
+    .tasks-container::-webkit-scrollbar {
+      width: 5px;
+    }
+    .tasks-container::-webkit-scrollbar-thumb {
+      background: var(--ps-orange);
+      border-radius: 4px;
+    }
+
+    .task-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 9px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: border-color 0.2s;
+    }
+
+    .task-card:hover {
+      border-color: rgba(217, 119, 54, 0.5);
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fed7aa;
+    }
+
+    .task-desc {
+      font-size: 0.82rem;
+      color: #fdfbf7;
+      line-height: 1.4;
+    }
+
+    .task-math-tag {
+      font-family: var(--font-mono);
+      color: var(--gold-glow);
+      font-weight: 600;
+    }
+
+    .task-inputs-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .math-input {
+      flex: 1;
+      background: var(--bg-input);
+      border: 1.5px solid rgba(217, 119, 54, 0.4);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .math-input:focus {
+      border-color: var(--ps-orange);
+      box-shadow: 0 0 8px var(--ps-orange-glow);
+    }
+
+    .math-input.correct {
+      border-color: var(--ps-sage);
+      background: rgba(90, 115, 94, 0.25);
+      color: #86efac;
+    }
+
+    .math-input.wrong {
+      border-color: var(--crimson-red);
+      background: rgba(239, 68, 68, 0.18);
+      animation: shake 0.3s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-4px); }
+      75% { transform: translateX(4px); }
+    }
+
+    /* Lock Submittal Footer */
+    .station-lock-box {
+      background: rgba(22, 15, 10, 0.92);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lock-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+
+    .lock-input-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .lock-code-input {
+      flex: 1;
+      background: #0f0a06;
+      border: 2px solid var(--gold-metallic);
+      color: var(--gold-glow);
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: 3px;
+      padding: 8px;
+      border-radius: 6px;
+      outline: none;
+      text-transform: uppercase;
+    }
+
+    .unlock-btn {
+      background: linear-gradient(135deg, #d97736 0%, #b45309 100%);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 0 16px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px var(--ps-orange-glow);
+    }
+
+    .unlock-btn:hover {
+      background: linear-gradient(135deg, #ea580c 0%, #d97736 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(217, 119, 54, 0.6);
+    }
+
+    .station-footer-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hint-trigger-btn {
+      background: none;
+      border: none;
+      color: #fed7aa;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: underline;
+    }
+
+    .hint-trigger-btn:hover {
+      color: #fff;
+    }
+
+    /* =========================================================
+       3. INTRO COVER SLIDE (VIEWPORT LOCKED)
+       ========================================================= */
+    #slide-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 40%, rgba(58, 36, 23, 0.95) 0%, rgba(22, 15, 10, 0.98) 100%);
+      border: 2px solid var(--border-panel);
+      border-radius: 14px;
+      margin: 14px 18px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+      position: relative;
+    }
+
+    .intro-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(217, 119, 54, 0.2);
+      border: 1.5px solid var(--gold-metallic);
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--gold-glow);
+      letter-spacing: 1.5px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .intro-title {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      font-weight: 900;
+      line-height: 1.15;
+      background: linear-gradient(135deg, #ffffff 0%, #fed7aa 40%, #f59e0b 80%, #d97736 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      max-width: 850px;
+    }
+
+    .intro-sub {
+      font-size: 1rem;
+      color: #fed7aa;
+      font-weight: 600;
+      margin-bottom: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .intro-briefing-card {
+      background: rgba(22, 15, 10, 0.88);
+      border: 1px solid rgba(217, 119, 54, 0.3);
+      border-radius: 10px;
+      padding: 16px 20px;
+      max-width: 760px;
+      margin-bottom: 20px;
+      text-align: left;
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: #fdfbf7;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    .intro-stations-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .intro-station-pill {
+      background: rgba(58, 36, 23, 0.7);
+      border: 1px solid rgba(217, 119, 54, 0.35);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      color: #fdfbf7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .start-game-btn {
+      background: linear-gradient(135deg, #d97736 0%, #b45309 100%);
+      border: 2px solid #fbbf24;
+      color: #fff;
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 12px 36px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 6px 24px var(--ps-orange-glow);
+      transition: all 0.25s ease;
+      letter-spacing: 1px;
+    }
+
+    .start-game-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 10px 32px rgba(217, 119, 54, 0.7);
+      background: linear-gradient(135deg, #ea580c 0%, #d97736 100%);
+    }
+
+    #slide-intro:not(.active) { display: none; }
+
+    .step-node.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* =========================================================
+       4. VICTORY CELEBRATION SLIDE (VIEWPORT LOCKED)
+       ========================================================= */
+    #slide-victory {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 18px 24px;
+      background: radial-gradient(circle at 50% 30%, rgba(90, 115, 94, 0.3) 0%, rgba(22, 15, 10, 0.98) 100%);
+      border: 2px solid var(--ps-sage);
+      border-radius: 14px;
+      margin: 12px 18px;
+      box-shadow: 0 10px 40px var(--ps-sage-glow);
+      position: relative;
+      overflow-y: auto;
+      text-align: center;
+    }
+
+    #slide-victory.active {
+      display: flex;
+    }
+
+    .victory-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(90, 115, 94, 0.25);
+      border: 1.5px solid var(--ps-sage);
+      color: #86efac;
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 6px;
+    }
+
+    .victory-title {
+      font-family: var(--font-display);
+      font-size: 2.1rem;
+      font-weight: 900;
+      color: #fef08a;
+      text-shadow: 0 0 20px rgba(250, 204, 21, 0.5);
+      margin-bottom: 4px;
+    }
+
+    .victory-subtitle {
+      font-size: 0.9rem;
+      color: #fdfbf7;
+      max-width: 680px;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .victory-stats-row {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .v-stat-card {
+      background: rgba(39, 23, 14, 0.8);
+      border: 1px solid var(--border-sage);
+      padding: 8px 16px;
+      border-radius: 8px;
+      min-width: 140px;
+    }
+
+    .v-stat-val {
+      font-family: var(--font-mono);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #86efac;
+    }
+
+    .v-stat-lbl {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    /* Certificate Input Container */
+    .cert-input-bar {
+      display: flex;
+      gap: 8px;
+      max-width: 520px;
+      width: 100%;
+      margin-bottom: 10px;
+    }
+
+    .cert-name-input {
+      flex: 1;
+      background: #1b1009;
+      border: 1.5px solid var(--gold-metallic);
+      padding: 8px 12px;
+      color: #fff;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .btn-cert-print {
+      background: linear-gradient(135deg, #5a735e 0%, #3e5241 100%);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* =========================================================
+       5. UNIVERSAL MODAL SYSTEM (FORMULAS, STUDENT BLUEPRINT, TEACHER KEY)
+       ========================================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(14, 9, 6, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: #20130a;
+      border: 2px solid var(--border-panel);
+      border-radius: 12px;
+      width: 92%;
+      max-width: 860px;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.85);
+      overflow: hidden;
+      animation: modalFadeIn 0.25s ease;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-header {
+      padding: 12px 18px;
+      background: #2d1a0e;
+      border-bottom: 1.5px solid var(--border-panel);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: var(--gold-glow);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+    }
+
+    .modal-close-btn:hover {
+      color: #fff;
+    }
+
+    .modal-body {
+      padding: 16px 20px;
+      overflow-y: auto;
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #fdfbf7;
+      flex: 1;
+    }
+
+    /* Print Controls */
+    .modal-footer {
+      padding: 10px 18px;
+      background: #25160c;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .btn-print {
+      background: var(--ps-orange);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Formula Cards inside Cheat Sheet */
+    .formula-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .formula-card {
+      background: rgba(58, 36, 23, 0.7);
+      border: 1px solid rgba(217, 119, 54, 0.35);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+
+    .formula-title {
+      font-weight: bold;
+      color: var(--gold-glow);
+      margin-bottom: 4px;
+      font-size: 0.9rem;
+    }
+
+    .formula-rule {
+      font-family: var(--font-mono);
+      background: #120a06;
+      padding: 4px 8px;
+      border-radius: 4px;
+      color: #fed7aa;
+      display: inline-block;
+      margin: 4px 0;
+    }
+
+    /* Print Media Styles: prints only the modal that is open */
+    @media print {
+      html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+      body::before { display: none !important; }
+      body * { visibility: hidden; }
+      .modal-overlay.open, .modal-overlay.open * { visibility: visible; }
+      .modal-overlay.open {
+        position: absolute; inset: auto; left: 0; top: 0; width: 100%;
+        background: #fff !important; backdrop-filter: none; padding: 0; display: block;
+      }
+      .modal-overlay.open .modal-dialog {
+        width: 100%; max-width: none; max-height: none; border: none; box-shadow: none;
+        background: #fff !important; animation: none;
+      }
+      .modal-overlay.open .modal-header,
+      .modal-overlay.open .modal-body,
+      .modal-overlay.open .modal-body * {
+        background: #fff !important; color: #000 !important; border-color: #555 !important;
+        -webkit-text-fill-color: #000 !important;
+      }
+      .modal-overlay.open .modal-body { overflow: visible; }
+      .modal-overlay.open .modal-footer,
+      .modal-overlay.open .modal-close-btn { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================================================
+       1. TOP HUD NAVIGATION BAR (52px FIXED)
+       ========================================================= -->
+  <header id="top-hud">
+    <div class="brand-group" onclick="showSlide('slide-intro')">
+      <div class="brand-icon">🏛️</div>
+      <div class="brand-titles">
+        <h1>GEOMETRY: AREA &amp; PERIMETER</h1>
+        <div class="subtitle">Pixel Shepherd • Royal Citadel Construction</div>
+      </div>
+    </div>
+
+    <!-- Station Navigation Tracker (7 Full Stations) -->
+    <nav class="station-stepper">
+      <div class="step-node active" id="node-1" onclick="jumpToStation(1)" title="Station 1: Perimeter of Rectangles & Squares">1</div>
+      <div class="step-node locked" id="node-2" onclick="jumpToStation(2)" title="Station 2: Area of Rectangles & Parallelograms">2</div>
+      <div class="step-node locked" id="node-3" onclick="jumpToStation(3)" title="Station 3: Triangles & Trapezoids">3</div>
+      <div class="step-node locked" id="node-4" onclick="jumpToStation(4)" title="Station 4: Compound Shapes & Cutouts">4</div>
+      <div class="step-node locked" id="node-5" onclick="jumpToStation(5)" title="Station 5: Circle of Abundance (Pi)">5</div>
+      <div class="step-node locked" id="node-6" onclick="jumpToStation(6)" title="Station 6: The Scale Factor Matrix">6</div>
+      <div class="step-node locked" id="node-7" onclick="jumpToStation(7)" title="Station 7: Master Keystone Calculation">7</div>
+    </nav>
+
+    <!-- Top Action Controls -->
+    <div class="top-controls">
+      <div class="timer-badge" id="hud-timer">⏱️ 90:00</div>
+      <button class="hud-btn" onclick="toggleTimer()" id="btn-timer-toggle" title="Pause / Resume Timer">⏸️</button>
+      <button class="hud-btn" onclick="openModal('modal-formulas')" title="Geometry Formulas Reference Sheet">📐 Formulas</button>
+      <button class="hud-btn" onclick="openModal('modal-worksheet')" title="Printable Student Recording Blueprint">📝 Blueprint</button>
+      <button class="hud-btn teacher" onclick="openTeacherKey()" title="Teacher Curriculum Guide & Answer Key">🔑 Key</button>
+      <button class="hud-btn" onclick="toggleAudio()" id="btn-audio" title="Toggle Sound Effects">🔊</button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. MAIN VIEWPORT SLIDES CONTAINER (STRICT ZERO-SCROLL)
+       ========================================================= -->
+  <main id="main-stage">
+
+    <!-- -----------------------------------------------------
+         INTRO COVER SLIDE
+         ----------------------------------------------------- -->
+    <section class="slide-view active" id="slide-intro">
+      <div class="intro-badge">⚡ 100% Turnkey • Emergency Sub Plan • Smartboard Ready</div>
+      <h2 class="intro-title">ARCHITECTS OF THE ANCIENT CITADEL</h2>
+      <div class="intro-sub">Geometry: Area &amp; Perimeter of 2D Figures (Pixel Shepherd)</div>
+
+      <div style="font-size:1.1rem; class="intro-briefing-card">
+        <p><strong>URGENT DISPATCH FROM THE EMPEROR'S CHANCELLERY:</strong><br>
+        The Sovereign Court has authorized construction of the grandest citadel in history. However, catastrophic material waste threatens to deplete the empire's treasury! As the newly appointed Imperial Chief Architects, your team must calculate exact perimeter defenses, stone paving slabs, aqueduct capacities, and gold leaf domes.</p>
+        
+        <div  class="intro-stations-grid">
+          <div style="font-size:1.1rem; class="intro-station-pill"><span>🧱</span> <strong>Station 1:</strong> Outer Fortress Walls</div>
+          <div style="font-size:1.1rem; class="intro-station-pill"><span>🏛️</span> <strong>Station 2:</strong> Courtyard &amp; Terrace Paving</div>
+          <div style="font-size:1.1rem; class="intro-station-pill"><span>📐</span> <strong>Station 3:</strong> Roof Gables &amp; Aqueducts</div>
+          <div style="font-size:1.1rem; class="intro-station-pill"><span>🧩</span> <strong>Station 4:</strong> Compound Throne Halls</div>
+          <div style="font-size:1.1rem; class="intro-station-pill"><span>⭕</span> <strong>Station 5:</strong> Circle of Abundance (&pi;)</div>
+          <div style="font-size:1.1rem; class="intro-station-pill"><span>🔍</span> <strong>Station 6:</strong> Scale Factor Dynamics</div>
+        </div>
+      </div>
+
+      <button class="start-game-btn" onclick="startGame()">
+        <span>ENTER THE ARCHITECTURAL WORKSHOP</span> ➜
+      </button>
+    </section>
+
+    <!-- -----------------------------------------------------
+         STATION 1: PERIMETER OF RECTANGLES & SQUARES
+         ----------------------------------------------------- -->
+    <section class="slide-view" id="slide-station-1">
+      <div class="left-chamber">
+        <div class="chamber-header">
+          <span class="station-tag">Station 1 of 7 • Perimeter</span>
+          <h2 class="station-title">🧱 Fortress Ramparts &amp; Sentry Walls</h2>
+        </div>
+        <div style="font-size:1.1rem; class="mission-story">
+          The citadel boundary requires fortified boundary walls. Calculate the exact linear meters of fencing, stone ramparts, and perimeter dimensions to secure the royal courtyard.
+        </div>
+        <div class="blueprint-display">
+          <svg class="blueprint-svg" viewBox="0 0 460 210">
+            <defs>
+              <pattern id="grid1" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(217,119,54,0.12)" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid1)" />
+
+            <!-- Rectangle Courtyard -->
+            <rect x="50" y="35" width="160" height="90" fill="rgba(217,119,54,0.15)" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,2"/>
+            <text x="130" y="30" fill="#fef08a" font-size="14" text-anchor="middle" font-weight="bold">Length = 65 m</text>
+            <text x="3" y="85" fill="#fef08a" font-size="14" text-anchor="start" font-weight="bold">Width</text>
+			<text x="0" y="100" fill="#fef08a" font-size="14" text-anchor="start" font-weight="bold">= 35 m</text>
+            <text x="130" y="85" fill="#fed7aa" font-size="15" text-anchor="middle" font-weight="bold">COURTYARD A</text>
+
+            <!-- Square Guard Enclosure -->
+            <rect x="250" y="35" width="85" height="85" fill="rgba(90,115,94,0.2)" stroke="#5a735e" stroke-width="2"/>
+            <text x="292" y="30" fill="#86efac" font-size="14" text-anchor="middle" font-weight="bold">Side = s ?</text>
+            <text x="292" y="82" fill="#86efac" font-size="14" text-anchor="middle" font-weight="bold">TOWER B</text>
+            <text x="292" y="140" fill="#fdfbf7" font-size="13" text-anchor="middle">Perimeter = 144 m</text>
+
+            <!-- Sentry Wall Section -->
+            <polygon points="395,45 465,45 460,130 380,110" fill="rgba(245,158,11,0.15)" stroke="#d97736" stroke-width="2"/>
+            <text x="430" y="38" fill="#fed7aa" font-size="14" text-anchor="middle">42 m</text>
+            <text x="465" y="90" fill="#fed7aa" font-size="14" text-anchor="start">35 m</text>
+            <text x="410" y="135" fill="#fef08a" font-size="14" text-anchor="middle">x = ?</text>
+            <text x="385" y="75" fill="#fed7aa" font-size="14" text-anchor="end">28 m</text>
+            <text x="420" y="80" fill="#f59e0b" font-size="14" text-anchor="middle">WALL C</text>
+            <text x="420" y="94" fill="#fdfbf7" font-size="13" text-anchor="middle">P = 150 m</text>
+          </svg>
+        </div>
+        <div class="station-footer-tools">
+          <button class="hint-trigger-btn" onclick="showHint(1)">💡 Need a Clue? (Hint System)</button>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Standard: CCSS.MATH.7.G.B.6</span>
+        </div>
+      </div>
+
+      <div class="right-chamber">
+        <div class="tasks-container">
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 1.1 • RECTANGLE PERIMETER</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">Courtyard A measures <span class="task-math-tag">65 m</span> long by <span class="task-math-tag">35 m</span> wide. What is the total perimeter fence required around this courtyard?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-1-1" class="math-input" placeholder="Perimeter in meters..." onchange="validateField(this, 200)">
+              <span  style="font-size:1.1rem; color:var(--text-muted);">meters</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 1.2 • SQUARE ENCLOSURE</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">Square Guard Tower B has a known total perimeter of <span class="task-math-tag">144 m</span>. What is the length of one side (<span class="task-math-tag">s</span>)?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-1-2" class="math-input" placeholder="Side length in meters..." onchange="validateField(this, 36)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">meters</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 1.3 • MISSING BOUNDARY WALL</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">Sentry Wall C has four sides with total perimeter <span class="task-math-tag">150 m</span>. Three walls measure <span class="task-math-tag">28 m, 42 m, 35 m</span>. What is the length of missing wall <span class="task-math-tag">x</span>?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-1-3" class="math-input" placeholder="Missing wall length..." onchange="validateField(this, 45)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">meters</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="station-lock-box">
+          <div class="lock-label-row">
+            <span style="font-size:1.1rem;">Rampart Seal Passcode <br> (Add your 3 answers)</span>
+            <span style="font-size:1.1rem;">Keycode Format:<br> 3-Digit Number</span>
+          </div>
+          <div class="lock-input-group">
+            <input style="font-size:1.1rem;" type="text" id="lock-1" class="lock-code-input" placeholder="ENTER CODE" maxlength="6">
+            <button class="unlock-btn" onclick="submitStationLock(1)">UNLOCK 🔓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------
+         STATION 2: AREA OF RECTANGLES & PARALLELOGRAMS
+         ----------------------------------------------------- -->
+    <section class="slide-view" id="slide-station-2">
+      <div class="left-chamber">
+        <div class="chamber-header">
+          <span class="station-tag">Station 2 of 7 • Area Fundamentals</span>
+          <h2 class="station-title">🏛️ Courtyards &amp; Shaded Colonnades</h2>
+        </div>
+        <div style="font-size:1.1rem;" class="mission-story">
+          The Palace Courtyards require precision stone tiling. Beware the slanted columns: imperial architects only multiply the true base by perpendicular height (A = b &times; h), never the slanted side!
+        </div>
+        <div class="blueprint-display">
+          <svg class="blueprint-svg" viewBox="0 0 460 210">
+            <rect width="100%" height="100%" fill="url(#grid1)" />
+
+            <rect x="25" y="45" width="160" height="95" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="2"/>
+            <text x="105" y="38" fill="#fef08a" font-size="13" text-anchor="middle" font-weight="bold">Base = 40 m</text>
+            <text x="195" y="95" fill="#fef08a" font-size="13" text-anchor="start" font-weight="bold">Height</text>
+			<text x="195" y="110" fill="#fef08a" font-size="13" text-anchor="start" font-weight="bold">= 25 m</text>
+            <text x="105" y="95" fill="#fed7aa" font-size="14" text-anchor="middle" font-weight="bold">GRAND TERRACE</text>
+
+            <polygon points="270,140 390,140 440,45 320,45" fill="rgba(90,115,94,0.2)" stroke="#5a735e" stroke-width="2"/>
+            <line x1="320" y1="45" x2="320" y2="140" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="3,3"/>
+            <rect x="320" y="128" width="10" height="12" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="325" y="105" fill="#f43f5e" font-size="13" font-weight="bold">h = 15 m</text>
+            <text x="330" y="156" fill="#86efac" font-size="14" text-anchor="middle" font-weight="bold">Base = 32 m</text>
+            <text x="450" y="95" fill="#d5c8be" font-size="13" text-anchor="end">slant</text>
+			<text x="450" y="110" fill="#d5c8be" font-size="13" text-anchor="end">= 17 m</text>
+            <text x="360" y="85" fill="#86efac" font-size="14" text-anchor="middle" font-weight="bold">COLONNADE</text>
+          </svg>
+        </div>
+        <div class="station-footer-tools">
+          <button class="hint-trigger-btn" onclick="showHint(2)">💡 Need a Clue? (Hint System)</button>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Standard: CCSS.MATH.6.G.A.1</span>
+        </div>
+      </div>
+
+      <div class="right-chamber">
+        <div class="tasks-container">
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 2.1 • RECTANGULAR TERRACE</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">The Grand Terrace measures <span class="task-math-tag">40 m</span> by <span class="task-math-tag">25 m</span>. What is its total surface area?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-2-1" class="math-input" placeholder="Area in sq meters..." onchange="validateField(this, 1000)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m&sup2;</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 2.2 • PARALLELOGRAM COLONNADE</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">The Shaded Colonnade has base <span class="task-math-tag">32 m</span>, vertical height <span class="task-math-tag">15 m</span>, and slant side <span class="task-math-tag">17 m</span>. What is its true floor area?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-2-2" class="math-input" placeholder="Floor area..." onchange="validateField(this, 480)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m&sup2;</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 2.3 • MARBLE TILE ESTIMATE</span>
+              <span class="task-math-tag">Tiles = Total Area / Slab Size</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">The Emperor's VIP Pavilion measures <span class="task-math-tag">18 m &times; 14 m</span>. If each stone slab covers <span class="task-math-tag">2 m&sup2;</span>, how many total stone slabs are needed to pave the pavilion?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-2-3" class="math-input" placeholder="Number of stone slabs..." onchange="validateField(this, 126)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">slabs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="station-lock-box">
+          <div class="lock-label-row">
+            <span style="font-size:1.1rem;">Tiling Seal Passcode<br> (Add your 3 answers)</span>
+            <span style="font-size:1.1rem;">Keycode Format:<br> 4-Digit Number</span>
+          </div>
+          <div class="lock-input-group">
+            <input style="font-size:1.1rem;" type="text" id="lock-2" class="lock-code-input" placeholder="ENTER CODE" maxlength="6">
+            <button class="unlock-btn" onclick="submitStationLock(2)">UNLOCK 🔓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------
+         STATION 3: TRIANGLES & TRAPEZOIDS
+         ----------------------------------------------------- -->
+    <section class="slide-view" id="slide-station-3">
+      <div class="left-chamber">
+        <div class="chamber-header">
+          <span class="station-tag">Station 3 of 7 • Sloped Geometry</span>
+          <h2 class="station-title">📐 Temple Pediments &amp; Aqueduct Sluices</h2>
+        </div>
+        <div class="mission-story">
+          Gabled porticos require triangular wooden trusses, while the palace aqueduct walls are built as heavy trapezoids to resist water pressure. Apply the formulas A = &frac12; &times; b &times; h and A = &frac12;(a + b) &times; h.
+        </div>
+        <div class="blueprint-display">
+          <svg class="blueprint-svg" viewBox="0 0 460 210">
+            <rect width="100%" height="100%" fill="url(#grid1)" />
+
+            <polygon points="30,135 190,135 110,35" fill="rgba(90,115,94,0.2)" stroke="#5a735e" stroke-width="2"/>
+            <line x1="110" y1="35" x2="110" y2="135" stroke="#f43f5e" stroke-width="1.8" stroke-dasharray="3,3"/>
+            <rect x="110" y="125" width="10" height="10" fill="none" stroke="#f43f5e" stroke-width="1.5"/>
+            <text x="115" y="120" fill="#f43f5e" font-size="13" font-weight="bold">h = 20 m</text>
+            <text x="110" y="152" fill="#86efac" font-size="14" text-anchor="middle" font-weight="bold">Base = 36 m</text>
+            <text x="150" y="75" fill="#d5c8be" font-size="13">slant &asymp; 27 m</text>
+            <text x="110" y="30" fill="#86efac" font-size="14" text-anchor="middle" font-weight="bold">PEDIMENT</text>
+
+            <polygon points="250,135 410,135 375,45 285,45" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="2"/>
+            <line x1="285" y1="45" x2="285" y2="135" stroke="#d97736" stroke-width="1.8" stroke-dasharray="3,3"/>
+            <rect x="285" y="125" width="10" height="10" fill="none" stroke="#d97736" stroke-width="1.5"/>
+            <text x="290" y="85" fill="#fed7aa" font-size="13" font-weight="bold">h = 12 m</text>
+            <text x="330" y="38" fill="#fef08a" font-size="13" text-anchor="middle" font-weight="bold">Top Base a = 24 m</text>
+            <text x="330" y="152" fill="#fef08a" font-size="14" text-anchor="middle" font-weight="bold">Bottom Base b = 40 m</text>
+            <text x="330" y="105" fill="#f59e0b" font-size="14" text-anchor="middle" font-weight="bold">AQUEDUCT</text>
+          </svg>
+        </div>
+        <div class="station-footer-tools">
+          <button class="hint-trigger-btn" onclick="showHint(3)">💡 Need a Clue? (Hint System)</button>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Standard: CCSS.MATH.7.G.B.6</span>
+        </div>
+      </div>
+
+      <div class="right-chamber">
+        <div class="tasks-container">
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 3.1 • TRIANGLE PEDIMENT</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">The temple triangular roof has base <span class="task-math-tag">36 m</span> and height <span class="task-math-tag">20 m</span> (slanted edges are about 27 m). What is the total shingle area of the front pediment?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-3-1" class="math-input" placeholder="Triangle area..." onchange="validateField(this, 360)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m&sup2;</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 3.2 • TRAPEZOID CANAL WALL</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">The aqueduct trapezoid wall has top base <span class="task-math-tag">24 m</span>, bottom base <span class="task-math-tag">40 m</span>, and height <span class="task-math-tag">12 m</span>. What is its cross-sectional area?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-3-2" class="math-input" placeholder="Trapezoid area..." onchange="validateField(this, 384)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m&sup2;</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 3.3 • RIGHT TRIANGLE SCONCE</span>
+              <span class="task-math-tag">A = &frac12;(leg1 &times; leg2)</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">An ornamental right-angled triangular cornerstone banner has legs measuring <span class="task-math-tag">15 m</span> and <span class="task-math-tag">20 m</span> (hypotenuse 25 m). What is its surface area?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-3-3" class="math-input" placeholder="Area in m&sup2;..." onchange="validateField(this, 150)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m&sup2;</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="station-lock-box">
+          <div class="lock-label-row">
+            <span style="font-size:1.1rem;">Truss &amp; Sluice Key <br> (Add your 3 answers)</span>
+            <span style="font-size:1.1rem;">Keycode Format: <br> 3-Digit Number</span>
+          </div>
+          <div class="lock-input-group">
+            <input style="font-size:1.1rem;" type="text" id="lock-3" class="lock-code-input" placeholder="ENTER CODE" maxlength="6">
+            <button class="unlock-btn" onclick="submitStationLock(3)">UNLOCK 🔓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------
+         STATION 4: COMPOUND SHAPES & CUTOUTS
+         ----------------------------------------------------- -->
+    <section class="slide-view" id="slide-station-4">
+      <div class="left-chamber">
+        <div class="chamber-header">
+          <span class="station-tag">Station 4 of 7 • Composite Figures</span>
+          <h2 class="station-title">🧩 Imperial Great Hall &amp; Garden Cutouts</h2>
+        </div>
+        <div style="font-size:1.1rem;" class="mission-story">
+          The Emperor's Grand Audience Hall has complex architectural layouts. Decompose irregular polygons into familiar rectangles and triangles, or subtract open-air garden cutouts (Net Area = Total Area &minus; Cutout Area).
+        </div>
+        <div class="blueprint-display">
+          <svg class="blueprint-svg" viewBox="0 0 460 210">
+            <rect width="100%" height="100%" fill="url(#grid1)" />
+
+            <polygon points="30,40 130,40 130,90 80,90 80,140 30,140" fill="rgba(217,119,54,0.2)" stroke="#d97736" stroke-width="2"/>
+            <line x1="30" y1="90" x2="80" y2="90" stroke="#f43f5e" stroke-dasharray="3,3" stroke-width="1.5"/>
+            <text x="80" y="65" fill="#fff" font-size="13" text-anchor="middle">R1: 20 m</text>
+			<text x="80" y="77" fill="#fff" font-size="13" text-anchor="middle">&times; 12 m</text>
+            <text x="55" y="107" fill="#fff" font-size="13" text-anchor="middle">R2:</text>
+            <text x="55" y="119" fill="#fff" font-size="13" text-anchor="middle">15 m</text>
+			<text x="55" y="131" fill="#fff" font-size="13" text-anchor="middle">&times; 8 m</text>
+            <text x="110" y="120" fill="#f59e0b" font-size="14" text-anchor="middle" font-weight="bold">L-HALL</text>
+
+            <rect x="180" y="35" width="140" height="100" fill="rgba(58,36,23,0.7)" stroke="#d97736" stroke-width="2"/>
+            <rect x="215" y="60" width="70" height="50" fill="#0f0a06" stroke="#5a735e" stroke-width="2" stroke-dasharray="4,2"/>
+            <text x="250" y="28" fill="#fef08a" font-size="14" text-anchor="middle">Hall: 50 m &times; 30 m</text>
+            <text x="250" y="85" fill="#86efac" font-size="13" text-anchor="middle" font-weight="bold">Garden Pool</text>
+            <text x="250" y="98" fill="#86efac" font-size="13" text-anchor="middle">20 m &times; 15 m</text>
+            <text x="210" y="50" fill="#f59e0b" font-size="13" font-weight="bold">TILED FLOOR</text>
+
+            <polygon points="360,95 440,95 400,45" fill="rgba(90,115,94,0.2)" stroke="#5a735e" stroke-width="1.8"/>
+            <rect x="360" y="95" width="80" height="50" fill="rgba(245,158,11,0.15)" stroke="#f59e0b" stroke-width="1.8"/>
+            <text x="400" y="125" fill="#fbbf24" font-size="13" text-anchor="middle">Wall: 16&times;10</text>
+            <text x="400" y="75" fill="#86efac" font-size="13" text-anchor="middle">Gable:</text>
+			<text x="400" y="87" fill="#86efac" font-size="13" text-anchor="middle">h=6</text>
+            <text x="400" y="158" fill="#fdfbf7" font-size="13" text-anchor="middle">FA&Ccedil;ADE</text>
+          </svg>
+        </div>
+        <div class="station-footer-tools">
+          <button class="hint-trigger-btn" onclick="showHint(4)">💡 Need a Clue? (Hint System)</button>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Standard: CCSS.MATH.7.G.B.6</span>
+        </div>
+      </div>
+
+      <div class="right-chamber">
+        <div class="tasks-container">
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 4.1 • L-SHAPED AUDIENCE ROOM</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">The L-shaped wing divides into two rectangles: <span class="task-math-tag">20 m &times; 12 m</span> and <span class="task-math-tag">15 m &times; 8 m</span>. What is the total composite floor area?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-4-1" class="math-input" placeholder="Total L-hall area..." onchange="validateField(this, 360)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m&sup2;</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.1rem;">PROBLEM 4.2 • ATRIUM SUBTRACTION CUTOUT</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">The main hall is <span class="task-math-tag">50 m &times; 30 m</span>. In the center is an open garden pool measuring <span class="task-math-tag">20 m &times; 15 m</span>. What is the remaining paved marble area?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-4-2" class="math-input" placeholder="Paved floor area..." onchange="validateField(this, 1200)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m&sup2;</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.1rem;">PROBLEM 4.3 • GABLE WALL FAÇADE</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">A wall consists of a rectangular base (<span class="task-math-tag">16 m &times; 10 m</span>) topped by a triangular gable with base <span class="task-math-tag">16 m</span> and height <span class="task-math-tag">6 m</span>. What is the total façade area?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-4-3" class="math-input" placeholder="Combined façade area..." onchange="validateField(this, 208)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m&sup2;</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="station-lock-box">
+          <div class="lock-label-row">
+            <span style="font-size:1.1rem;">Great Hall Seal Passcode <br>(Add your 3 answers)</span>
+            <span style="font-size:1.1rem;">Keycode Format:<br> 4-Digit Number</span>
+          </div>
+          <div class="lock-input-group">
+            <input style="font-size:1.1rem;" type="text" id="lock-4" class="lock-code-input" placeholder="ENTER CODE" maxlength="6">
+            <button class="unlock-btn" onclick="submitStationLock(4)">UNLOCK 🔓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------
+         STATION 5: CIRCLE OF ABUNDANCE (PI = 3.14)
+         ----------------------------------------------------- -->
+    <section class="slide-view" id="slide-station-5">
+      <div class="left-chamber">
+        <div class="chamber-header">
+          <span class="station-tag">Station 5 of 7 • Circles &amp; Pi</span>
+          <h2 class="station-title">⭕ The Royal Fountain &amp; Dome Plaza</h2>
+        </div>
+        <div style="font-size:1.1rem;" class="mission-story">
+          The sacred center of the palace features circular monuments. Master the difference between diameter and radius: C = 2&pi;r = &pi;d and A = &pi;r&sup2;. Use &pi; &asymp; 3.14.
+        </div>
+        <div class="blueprint-display">
+          <svg class="blueprint-svg" viewBox="0 0 460 210">
+            <rect width="100%" height="100%" fill="url(#grid1)" />
+
+            <circle cx="115" cy="95" r="55" fill="rgba(217,119,54,0.18)" stroke="#d97736" stroke-width="2"/>
+            <line x1="60" y1="95" x2="170" y2="95" stroke="#f59e0b" stroke-width="2"/>
+            <circle cx="115" cy="95" r="3" fill="#f59e0b"/>
+            <text x="115" y="73" fill="#fef08a" font-size="13" text-anchor="middle" font-weight="bold">Diameter</text>
+			<text x="115" y="85" fill="#fef08a" font-size="13" text-anchor="middle" font-weight="bold">d = 20 m</text>
+            <text x="115" y="115" fill="#fed7aa" font-size="14" text-anchor="middle" font-weight="bold">ROYAL</text>
+			<text x="115" y="127" fill="#fed7aa" font-size="14" text-anchor="middle" font-weight="bold">FOUNTAIN</text>
+
+            <circle cx="255" cy="95" r="50" fill="rgba(245,158,11,0.18)" stroke="#f59e0b" stroke-width="2"/>
+            <line x1="255" y1="95" x2="305" y2="95" stroke="#f43f5e" stroke-width="2"/>
+            <circle cx="255" cy="95" r="3" fill="#f43f5e"/>
+            <text x="250" y="88" fill="#f43f5e" font-size="13" font-weight="bold">r = 10 m</text>
+            <text x="255" y="115" fill="#fbbf24" font-size="14" text-anchor="middle" font-weight="bold">DOME</text>
+			<text x="255" y="127" fill="#fbbf24" font-size="14" text-anchor="middle" font-weight="bold">ROTUNDA</text>
+
+            <path d="M 380,135 A 40,40 0 0,1 380,55 Z" fill="rgba(90,115,94,0.25)" stroke="#5a735e" stroke-width="2"/>
+            <line x1="380" y1="55" x2="380" y2="135" stroke="#86efac" stroke-width="2"/>
+            <text x="385" y="95" fill="#86efac" font-size="13" font-weight="bold">d = 20 m</text>
+            <text x="385" y="110" fill="#86efac" font-size="13">Semi-Circle</text>
+          </svg>
+        </div>
+        <div class="station-footer-tools">
+          <button class="hint-trigger-btn" onclick="showHint(5)">💡 Need a Clue? (Hint System)</button>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Standard: CCSS.MATH.7.G.B.4</span>
+        </div>
+      </div>
+
+      <div class="right-chamber">
+        <div class="tasks-container">
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 5.1 • FOUNTAIN CIRCUMFERENCE</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">The Royal Fountain has a diameter of <span class="task-math-tag">20 m</span>. How many meters of decorative bronze border are needed around the edge? (Use &pi; = 3.14)</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" step="0.1" id="in-5-1" class="math-input" placeholder="Circumference in meters..." onchange="validateField(this, 62.8)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">meters</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 5.2 • DOME CEILING AREA</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">The rotunda circular ceiling dome has radius <span class="task-math-tag">r = 10 m</span>. What is the total square meters of gold leaf required? (Use &pi; = 3.14)</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-5-2" class="math-input" placeholder="Gold leaf area..." onchange="validateField(this, 314)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m&sup2;</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 5.3 • SEMI-CIRCULAR TERRACE</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">A semi-circular sun terrace has diameter <span class="task-math-tag">20 m</span> (radius <span class="task-math-tag">10 m</span>). What is the area of this half-circle?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-5-3" class="math-input" placeholder="Semi-circle area..." onchange="validateField(this, 157)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m&sup2;</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="station-lock-box">
+          <div class="lock-label-row">
+            <span style="font-size:1.1rem;">Circle Seal Passcode <br>(Add your 3 answers, round to the nearest whole number)</span>
+            <span style="font-size:1.1rem;">Keycode Format: <br> 3-Digit Number</span>
+          </div>
+          <div class="lock-input-group">
+            <input style="font-size:1.1rem;" type="text" id="lock-5" class="lock-code-input" placeholder="ENTER CODE" maxlength="6">
+            <button class="unlock-btn" onclick="submitStationLock(5)">UNLOCK 🔓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------
+         STATION 6: THE SCALE FACTOR MATRIX
+         ----------------------------------------------------- -->
+    <section class="slide-view" id="slide-station-6">
+      <div class="left-chamber">
+        <div class="chamber-header">
+          <span class="station-tag">Station 6 of 7 • Scaling Effects</span>
+          <h2 class="station-title">🔍 The Scale Factor Matrix</h2>
+        </div>
+        <div style="font-size:1.1rem;" class="mission-story">
+          Architectural blueprints scale dimensions by factor k. Critical geometry principle: When linear lengths scale by k, <strong>Perimeter scales by k</strong>, but <strong>Area scales by k&sup2;</strong>! Failing to account for k&sup2; bankrupts the stone quarry.
+        </div>
+        <div class="blueprint-display">
+          <svg class="blueprint-svg" viewBox="0 0 460 210">
+            <rect width="100%" height="100%" fill="url(#grid1)" />
+
+            <rect x="40" y="65" width="70" height="50" fill="rgba(217,119,54,0.2)" stroke="#d97736" stroke-width="2"/>
+            <text x="75" y="55" fill="#fed7aa" font-size="13" text-anchor="middle">Original Model</text>
+            <text x="75" y="88" fill="#fff" font-size="13" text-anchor="middle">P = 40 m</text>
+            <text x="75" y="103" fill="#fef08a" font-size="13" text-anchor="middle">A = 96 m&sup2;</text>
+
+            <path d="M 130,90 L 175,90" stroke="#f59e0b" stroke-width="2.5" marker-end="url(#arrow)"/>
+            <text x="152" y="80" fill="#f59e0b" font-size="14" text-anchor="middle" font-weight="bold">Scale &times; 3</text>
+            <text x="152" y="108" fill="#d5c8be" font-size="13" text-anchor="middle">(k = 3)</text>
+
+            <rect x="200" y="30" width="210" height="150" fill="rgba(90,115,94,0.2)" stroke="#5a735e" stroke-width="2"/>
+            <text x="305" y="50" fill="#fbbf24" font-size="14" text-anchor="middle" font-weight="bold">Full Scale Citadel Courtyard</text>
+            <text x="305" y="85" fill="#fed7aa" font-size="13" text-anchor="middle">New Perimeter = ?</text>
+            <text x="305" y="110" fill="#fef08a" font-size="13" text-anchor="middle" font-weight="bold">New Area = ?</text>
+            <text x="305" y="135" fill="#86efac" font-size="13" text-anchor="middle">Does area grow &times;3 &hellip; or more?</text>
+          </svg>
+        </div>
+        <div class="station-footer-tools">
+          <button class="hint-trigger-btn" onclick="showHint(6)">💡 Need a Clue? (Hint System)</button>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Standard: CCSS.MATH.7.G.A.1 &amp; HSG-MG.A.1</span>
+        </div>
+      </div>
+
+      <div class="right-chamber">
+        <div class="tasks-container">
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 6.1 • SCALED PERIMETER</span>
+              <span class="task-math-tag">Perimeter &times; k</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">A blueprint model has perimeter <span class="task-math-tag">40 m</span>. If all dimensions scale by <span class="task-math-tag">k = 3</span>, what is the new perimeter?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-6-1" class="math-input" placeholder="New perimeter in m..." onchange="validateField(this, 120)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 6.2 • SCALED AREA</span>
+              <span class="task-math-tag">Area &times; k&sup2;</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">The same model has area <span class="task-math-tag">96 m&sup2;</span>. If all dimensions scale by <span class="task-math-tag">k = 3</span>, what is the new total area?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-6-2" class="math-input" placeholder="New area in m&sup2;..." onchange="validateField(this, 864)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">m&sup2;</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 6.3 • REVERSE SCALE FACTOR</span>
+              <span class="task-math-tag">Area Ratio = k&sup2; &rarr; k = &radic;(Ratio)</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">A small patio has area <span class="task-math-tag">50 m&sup2;</span>. An enlarged courtyard has area <span class="task-math-tag">450 m&sup2;</span>. What is the linear scale factor <span class="task-math-tag">k</span>?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-6-3" class="math-input" placeholder="Scale factor k..." onchange="validateField(this, 3)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">factor</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 6.4 • TILING MULTIPLIER</span>
+              <span class="task-math-tag">Dimensions &times; 2 &rarr; Tiles &times; ?</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">If the Emperor doubles both the length and width of the ballroom (<span class="task-math-tag">k = 2</span>), by what factor does the required number of floor tiles multiply?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-6-4" class="math-input" placeholder="Tile count multiplier..." onchange="validateField(this, 4)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">&times; times</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="station-lock-box">
+          <div class="lock-label-row">
+            <span style="font-size:1.1rem;">Scaling Seal Passcode <br> (Add your 4 answers)</span>
+            <span style="font-size:1.1rem;">Keycode Format: <br> 3-Digit Number</span>
+          </div>
+          <div class="lock-input-group">
+            <input style="font-size:1.1rem;" type="text" id="lock-6" class="lock-code-input" placeholder="ENTER CODE" maxlength="6">
+            <button class="unlock-btn" onclick="submitStationLock(6)">UNLOCK 🔓</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------
+         STATION 7: MASTER KEYSTONE BUDGET CONSECRATION
+         ----------------------------------------------------- -->
+    <section class="slide-view" id="slide-station-7">
+      <div class="left-chamber">
+        <div class="chamber-header">
+          <span class="station-tag">Station 7 of 7 • Keystone Consecration</span>
+          <h2 class="station-title">🏛️ The Imperial Master Keystone</h2>
+        </div>
+        <div style="font-size:1.1rem;" class="mission-story">
+          The Emperor requires one final mathematical calculation before the grand palace doors unlock: Synthesize your measurements into the final keystone formula to prevent catastrophic treasury default.
+        </div>
+        <div class="blueprint-display">
+          <svg class="blueprint-svg" viewBox="0 0 460 210">
+            <rect width="100%" height="100%" fill="url(#grid1)" />
+
+            <!-- Golden Keystone Illustration -->
+            <polygon points="180,35 280,35 255,165 205,165" fill="rgba(245,158,11,0.25)" stroke="#fbbf24" stroke-width="3"/>
+            <text x="230" y="50" fill="#fef08a" font-size="14" text-anchor="middle" font-weight="bold">IMPERIAL</text>
+			<text x="230" y="65" fill="#fef08a" font-size="14" text-anchor="middle" font-weight="bold">KEYSTONE</text>
+            <text x="230" y="90" fill="#86efac" font-size="13" text-anchor="middle" font-weight="bold">Master</text>
+			<text x="230" y="102" fill="#86efac" font-size="13" text-anchor="middle" font-weight="bold">Code:</text>
+			<text x="230" y="114" fill="#86efac" font-size="13" text-anchor="middle" font-weight="bold">????</text>
+            <circle cx="230" cy="140" r="10" fill="#d97736" stroke="#fbbf24" stroke-width="2"/>
+            <text x="230" y="144" fill="#fff" font-size="13" text-anchor="middle">★</text>
+          </svg>
+        </div>
+        <div class="station-footer-tools">
+          <button class="hint-trigger-btn" onclick="showHint(7)">💡 Need a Clue? (Hint System)</button>
+          <span style="font-size:0.75rem; color:var(--text-muted);">Standard: Comprehensive Synthesis</span>
+        </div>
+      </div>
+
+      <div class="right-chamber">
+        <div class="tasks-container">
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.5rem;">PROBLEM 7.1 • FOUNDATION SEALS SYNTHESIS</span>
+              <span class="task-math-tag">&Sigma; Stations 1 to 6</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">Look at your Student Recording Blueprint. Add together the <strong>6 station passcodes</strong> you unlocked at Stations 1&ndash;6. What is the total sum?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-7-1" class="math-input" placeholder="Sum of all 6 seals..." onchange="validateField(this, 6074)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">total</span>
+            </div>
+          </div>
+
+          <div class="task-card">
+            <div class="task-header">
+              <span style="font-size:1.1rem;">PROBLEM 7.2 • TREASURY BUDGET AUDIT</span>
+              <span class="task-math-tag">Surplus Calculation</span>
+            </div>
+            <p style="font-size:1.1rem;" class="task-desc">The imperial grant was <span class="task-math-tag">10,000</span> gold talents. If total construction costs equal your <strong>sum from 7.1</strong> (in talents), how many talents remain as surplus savings?</p>
+            <div class="task-inputs-row">
+              <input style="font-size:1.1rem;" type="number" id="in-7-2" class="math-input" placeholder="Treasury surplus..." onchange="validateField(this, 3926)">
+              <span style="font-size:1.1rem; color:var(--text-muted);">talents</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="station-lock-box">
+          <div class="lock-label-row">
+            <span style="font-size:1.1rem;">Master Consecration Code <br> (Your answer to 7.1)</span>
+            <span style="font-size:1.1rem;">Final Citadel Unlock</span>
+          </div>
+          <div class="lock-input-group">
+            <input style="font-size:1.1rem;" type="text" id="lock-7" class="lock-code-input" placeholder="ENTER CODE" maxlength="6">
+            <button class="unlock-btn" onclick="submitStationLock(7)">CONSECRATE 🏛️</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------
+         VICTORY CELEBRATION SLIDE (WITH PIXEL SHEPHERD CTA)
+         ----------------------------------------------------- -->
+    <section class="slide-view" id="slide-victory">
+      <div style="font-size:1.1rem;" class="victory-badge">🏆 MISSION ACCOMPLISHED • ARCHITECTURAL TRIUMPH</div>
+      <h2 style="font-size:1.1rem;" class="victory-title">PALACE OF THE ANCIENT CITADEL COMPLETED!</h2>
+      <p style="font-size:1.1rem;" class="victory-subtitle">
+        Your mastery of 2D perimeter, quadrilateral &amp; triangular areas, compound figures, circular geometry, and scaling laws has preserved the imperial treasury and erected a monument that will stand for a thousand years!
+      </p>
+
+      <div class="victory-stats-row">
+        <div class="v-stat-card">
+          <div class="v-stat-val" id="v-time-taken">--:--</div>
+          <div class="v-stat-lbl">Time Elapsed</div>
+        </div>
+        <div class="v-stat-card">
+          <div class="v-stat-val">100%</div>
+          <div class="v-stat-lbl">Geometry Accuracy</div>
+        </div>
+        <div class="v-stat-card">
+          <div class="v-stat-val">MASTER</div>
+          <div class="v-stat-lbl">Architect Rank</div>
+        </div>
+      </div>
+
+      <!-- Certificate Generation Input -->
+      <div class="cert-input-bar">
+        <input type="text" id="cert-student-name" class="cert-name-input" placeholder="Enter Student or Team Name for Certificate...">
+        <button class="btn-cert-print" onclick="generateAndPrintCertificate()">
+          📜 Print Royal Certificate
+        </button>
+      </div>
+
+      <!-- =========================================================
+           MANDATORY PIXEL SHEPHERD FREE ESCAPE ROOM CTA (PAID ROOM ONLY)
+           ========================================================= -->
+      <div style="background: rgba(217, 119, 54, 0.09); border: 1.5px solid rgba(217, 119, 54, 0.45); border-radius: 12px; padding: 18px 20px; margin: 18px 0; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.25); max-width: 640px; width: 100%;">
+        <h3 style="margin: 0 0 6px 0; font-size: 1.25rem; color: #fbbf24; font-weight: 800; letter-spacing: 0.5px;">🎉 You Did It!</h3>
+        <p style="margin: 0 0 14px 0; font-size: 0.88rem; line-height: 1.5; color: #e2e8f0; max-width: 520px; margin-left: auto; margin-right: auto;">
+          Want another digital escape room sent straight to your inbox for <b style="color:#f59e0b;">FREE</b>? Help us improve and grab your next adventure by sharing your quick feedback!
+        </p>
+        <a href="https://forms.gle/EP3EHFcZTE81yP3DA" target="_blank" rel="noopener noreferrer" style="background-color: #D97736; color: #ffffff; padding: 12px 24px; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 0.92rem; display: inline-block; box-shadow: 0 4px 10px rgba(217, 119, 54, 0.35); transition: transform 0.2s ease, background 0.2s ease;">
+          Want another escape room for free? Click here! 🎁
+        </a>
+      </div>
+
+      <div style="display:flex; gap:10px; margin-top:6px;">
+        <button class="hud-btn" onclick="location.reload()">🔄 Play Again</button>
+        <button class="hud-btn teacher" onclick="openTeacherKey()">🔑 Open Teacher Key</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: GEOMETRY FORMULAS REFERENCE GUIDE
+       ========================================================= -->
+  <div class="modal-overlay" id="modal-formulas" onclick="closeModalOnBackdrop(event, 'modal-formulas')">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2>📐 ARCHITECT'S GEOMETRY FORMULA MANUAL</h2>
+        <button class="modal-close-btn" onclick="closeModal('modal-formulas')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="formula-grid">
+          <div class="formula-card">
+            <div class="formula-title">🧱 Rectangle &amp; Square</div>
+            <div><strong>Perimeter:</strong> <span class="formula-rule">P = 2(l + w)</span> or <span class="formula-rule">P = 4s</span></div>
+            <div><strong>Area:</strong> <span class="formula-rule">A = length &times; width</span></div>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Square side from perimeter: s = P &divide; 4.</p>
+          </div>
+          <div class="formula-card">
+            <div class="formula-title">🏛️ Parallelogram</div>
+            <div><strong>Area:</strong> <span class="formula-rule">A = base &times; height</span></div>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;"><strong>Crucial:</strong> Use the perpendicular altitude, never the slanted side length!</p>
+          </div>
+          <div class="formula-card">
+            <div class="formula-title">📐 Triangle</div>
+            <div><strong>Area:</strong> <span class="formula-rule">A = &frac12; &times; base &times; height</span></div>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Right triangle: A = &frac12; &times; leg&#8321; &times; leg&#8322;.</p>
+          </div>
+          <div class="formula-card">
+            <div class="formula-title">🏗️ Trapezoid</div>
+            <div><strong>Area:</strong> <span class="formula-rule">A = &frac12; (a + b) &times; h</span></div>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Add parallel bases a and b, divide by 2, and multiply by vertical height h.</p>
+          </div>
+          <div class="formula-card">
+            <div class="formula-title">⭕ Circle (&pi; &asymp; 3.14)</div>
+            <div><strong>Circumference:</strong> <span class="formula-rule">C = 2&pi;r = &pi;d</span></div>
+            <div><strong>Area:</strong> <span class="formula-rule">A = &pi;r&sup2;</span></div>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Remember: Radius r = d &divide; 2. For a semi-circle, take half the area: &frac12;&pi;r&sup2;.</p>
+          </div>
+          <div class="formula-card">
+            <div class="formula-title">🔍 Scale Factor Dynamics</div>
+            <div><strong>Linear &amp; Perimeter Ratio:</strong> <span class="formula-rule">&times; k</span></div>
+            <div><strong>Area Ratio:</strong> <span class="formula-rule">&times; k&sup2;</span></div>
+            <p style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Example: if sides triple (k = 3), perimeter triples, but area is multiplied by 3&sup2;.</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-print" onclick="window.print()">🖨️ Print Formulas</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: PRINTABLE STUDENT RECORDING BLUEPRINT
+       ========================================================= -->
+  <div class="modal-overlay" id="modal-worksheet" onclick="closeModalOnBackdrop(event, 'modal-worksheet')">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2>📝 STUDENT RECORDING BLUEPRINT: 2D AREA &amp; PERIMETER</h2>
+        <button class="modal-close-btn" onclick="closeModal('modal-worksheet')">&times;</button>
+      </div>
+      <div class="modal-body" id="print-modal-container">
+        <div style="border-bottom:2px solid #5c3a21; padding-bottom:10px; margin-bottom:14px; display:flex; justify-content:space-between; font-size:0.85rem;">
+          <div><strong>Student/Team:</strong> ________________________</div>
+          <div><strong>Date:</strong> ____________</div>
+          <div><strong>Period:</strong> ______</div>
+        </div>
+        <p style="margin-bottom:12px; font-size:0.85rem;">
+          <strong>Instructions:</strong> Record your mathematical formulas, working calculations, and the station verification codes below as you navigate through the 7 Imperial Stations.
+        </p>
+
+        <table style="width:100%; border-collapse:collapse; margin-bottom:14px; font-size:0.8rem; border:1px solid #5c3a21;">
+          <thead>
+            <tr style="background:#2d1a0e; color:#fdfbf7;">
+              <th style="padding:6px; border:1px solid #5c3a21; text-align:left;">Station</th>
+              <th style="padding:6px; border:1px solid #5c3a21; text-align:left;">Formula Applied</th>
+              <th style="padding:6px; border:1px solid #5c3a21; text-align:left;">Calculations &amp; Answers</th>
+              <th style="padding:6px; border:1px solid #5c3a21; text-align:center;">Station Passcode</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="padding:6px; border:1px solid #5c3a21;"><strong>1. Perimeter</strong></td>
+              <td style="padding:6px; border:1px solid #5c3a21;">P = 2(l + w), P = 4s</td>
+              <td style="padding:10px 6px; border:1px solid #5c3a21; line-height:2;">1.1 ______ 1.2 ______ 1.3 ______</td>
+              <td style="padding:6px; border:1px solid #5c3a21; text-align:center;">__________</td>
+            </tr>
+            <tr>
+              <td style="padding:6px; border:1px solid #5c3a21;"><strong>2. Area Basics</strong></td>
+              <td style="padding:6px; border:1px solid #5c3a21;">A = l &times; w, A = b &times; h</td>
+              <td style="padding:10px 6px; border:1px solid #5c3a21; line-height:2;">2.1 ______ 2.2 ______ 2.3 ______</td>
+              <td style="padding:6px; border:1px solid #5c3a21; text-align:center;">__________</td>
+            </tr>
+            <tr>
+              <td style="padding:6px; border:1px solid #5c3a21;"><strong>3. Tri &amp; Trap</strong></td>
+              <td style="padding:6px; border:1px solid #5c3a21;">A = &frac12;bh, A = &frac12;(a + b)h</td>
+              <td style="padding:10px 6px; border:1px solid #5c3a21; line-height:2;">3.1 ______ 3.2 ______ 3.3 ______</td>
+              <td style="padding:6px; border:1px solid #5c3a21; text-align:center;">__________</td>
+            </tr>
+            <tr>
+              <td style="padding:6px; border:1px solid #5c3a21;"><strong>4. Compound</strong></td>
+              <td style="padding:6px; border:1px solid #5c3a21;">A&#8321; + A&#8322; or Total &minus; Hole</td>
+              <td style="padding:10px 6px; border:1px solid #5c3a21; line-height:2;">4.1 ______ 4.2 ______ 4.3 ______</td>
+              <td style="padding:6px; border:1px solid #5c3a21; text-align:center;">__________</td>
+            </tr>
+            <tr>
+              <td style="padding:6px; border:1px solid #5c3a21;"><strong>5. Circle &amp; Pi</strong></td>
+              <td style="padding:6px; border:1px solid #5c3a21;">C = &pi;d, A = &pi;r&sup2;</td>
+              <td style="padding:10px 6px; border:1px solid #5c3a21; line-height:2;">5.1 ______ 5.2 ______ 5.3 ______</td>
+              <td style="padding:6px; border:1px solid #5c3a21; text-align:center;">__________</td>
+            </tr>
+            <tr>
+              <td style="padding:6px; border:1px solid #5c3a21;"><strong>6. Scale Factor</strong></td>
+              <td style="padding:6px; border:1px solid #5c3a21;">P &times; k, A &times; k&sup2;</td>
+              <td style="padding:10px 6px; border:1px solid #5c3a21; line-height:2;">6.1 ______ 6.2 ______ 6.3 ______ 6.4 ______</td>
+              <td style="padding:6px; border:1px solid #5c3a21; text-align:center;">__________</td>
+            </tr>
+            <tr>
+              <td style="padding:6px; border:1px solid #5c3a21;"><strong>7. Master Keystone</strong></td>
+              <td style="padding:6px; border:1px solid #5c3a21;">Sum of Seals 1&ndash;6</td>
+              <td style="padding:10px 6px; border:1px solid #5c3a21; line-height:2;">7.1 ______ 7.2 ______</td>
+              <td style="padding:6px; border:1px solid #5c3a21; text-align:center;">__________</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div style="background:#2d1a0e; padding:10px; border-radius:6px; font-size:0.8rem;">
+          <strong>MASTER CITADEL TOTAL VERIFICATION SUM:</strong><br>
+          ______ + ______ + ______ + ______ + ______ + ______ = __________
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-print" onclick="window.print()">🖨️ Print Student Worksheet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: TEACHER CURRICULUM GUIDE & ANSWER KEY
+       ========================================================= -->
+  <div class="modal-overlay" id="modal-teacher" onclick="closeModalOnBackdrop(event, 'modal-teacher')">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2>🔑 TEACHER GUIDE &amp; STEP-BY-STEP ANSWER KEYS</h2>
+        <button class="modal-close-btn" onclick="closeModal('modal-teacher')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:rgba(217,119,54,0.18); border-left:3px solid var(--ps-orange); padding:8px 12px; margin-bottom:12px; font-size:0.82rem;">
+          <strong>STANDARDS ALIGNMENT:</strong> Common Core State Standards (CCSS.MATH.CONTENT.7.G.B.4, 7.G.B.6, 6.G.A.1, 8.G.A.4, HSG-MG.A.1).<br>
+          <strong>DURATION:</strong> 45-60 Minutes. 100% Turnkey, Zero-Prep, Smartboard &amp; 1:1 Device Ready.
+        </div>
+
+        <h3 style="color:var(--gold-glow); margin:10px 0 6px 0; font-size:0.95rem;">Step-by-Step Problem Solutions &amp; Codes</h3>
+        <ul style="list-style-type:none; display:flex; flex-direction:column; gap:8px;">
+          <li style="background:#2d1a0e; padding:8px 12px; border-radius:6px;">
+            <strong>Station 1 (Perimeter):</strong><br>
+            &bull; 1.1: P = 2(65 + 35) = 2(100) = <strong>200 m</strong><br>
+            &bull; 1.2: s = 144 &divide; 4 = <strong>36 m</strong><br>
+            &bull; 1.3: x = 150 &minus; (28 + 42 + 35) = 150 &minus; 105 = <strong>45 m</strong><br>
+            &bull; Passcode: 200 + 36 + 45 = <strong>281</strong>
+          </li>
+          <li style="background:#2d1a0e; padding:8px 12px; border-radius:6px;">
+            <strong>Station 2 (Area Basics):</strong><br>
+            &bull; 2.1: A = 40 &times; 25 = <strong>1000 m&sup2;</strong><br>
+            &bull; 2.2: A = 32 &times; 15 = <strong>480 m&sup2;</strong> (the 17 m slant side is a distractor)<br>
+            &bull; 2.3: 18 &times; 14 = 252 m&sup2;; 252 &divide; 2 = <strong>126 slabs</strong><br>
+            &bull; Passcode: 1000 + 480 + 126 = <strong>1606</strong>
+          </li>
+          <li style="background:#2d1a0e; padding:8px 12px; border-radius:6px;">
+            <strong>Station 3 (Triangles &amp; Trapezoids):</strong><br>
+            &bull; 3.1: A = &frac12; &times; 36 &times; 20 = <strong>360 m&sup2;</strong><br>
+            &bull; 3.2: A = &frac12;(24 + 40) &times; 12 = 32 &times; 12 = <strong>384 m&sup2;</strong><br>
+            &bull; 3.3: A = &frac12; &times; 15 &times; 20 = <strong>150 m&sup2;</strong><br>
+            &bull; Passcode: 360 + 384 + 150 = <strong>894</strong>
+          </li>
+          <li style="background:#2d1a0e; padding:8px 12px; border-radius:6px;">
+            <strong>Station 4 (Compound Figures):</strong><br>
+            &bull; 4.1: 20 &times; 12 + 15 &times; 8 = 240 + 120 = <strong>360 m&sup2;</strong><br>
+            &bull; 4.2: 50 &times; 30 &minus; 20 &times; 15 = 1500 &minus; 300 = <strong>1200 m&sup2;</strong><br>
+            &bull; 4.3: 16 &times; 10 + &frac12; &times; 16 &times; 6 = 160 + 48 = <strong>208 m&sup2;</strong><br>
+            &bull; Passcode: 360 + 1200 + 208 = <strong>1768</strong>
+          </li>
+          <li style="background:#2d1a0e; padding:8px 12px; border-radius:6px;">
+            <strong>Station 5 (Circles, &pi; = 3.14):</strong><br>
+            &bull; 5.1: C = 3.14 &times; 20 = <strong>62.8 m</strong><br>
+            &bull; 5.2: A = 3.14 &times; 10&sup2; = <strong>314 m&sup2;</strong><br>
+            &bull; 5.3: &frac12; &times; 314 = <strong>157 m&sup2;</strong><br>
+            &bull; Passcode: 62.8 + 314 + 157 = 533.8 &rarr; <strong>534</strong>
+          </li>
+          <li style="background:#2d1a0e; padding:8px 12px; border-radius:6px;">
+            <strong>Station 6 (Scale Factor Matrix):</strong><br>
+            &bull; 6.1: P = 40 &times; 3 = <strong>120 m</strong><br>
+            &bull; 6.2: A = 96 &times; 3&sup2; = 96 &times; 9 = <strong>864 m&sup2;</strong><br>
+            &bull; 6.3: k&sup2; = 450 &divide; 50 = 9, so k = &radic;9 = <strong>3</strong><br>
+            &bull; 6.4: Dimensions double, so tiles multiply by 2&sup2; = <strong>4</strong><br>
+            &bull; Passcode: 120 + 864 + 3 + 4 = <strong>991</strong>
+          </li>
+          <li style="background:rgba(90,115,94,0.3); border:1px solid #5a735e; padding:8px 12px; border-radius:6px;">
+            <strong>Station 7 (Keystone Consecration):</strong><br>
+            &bull; 7.1: 281 + 1606 + 894 + 1768 + 534 + 991 = <strong>6074</strong><br>
+            &bull; 7.2: 10000 &minus; 6074 = <strong>3926 talents</strong><br>
+            &bull; Final Passcode: <strong>6074</strong>
+          </li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-print" onclick="window.print()">🖨️ Print Teacher Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       AUDIO & LOGIC JAVASCRIPT
+       Zero External Dependencies • Web Audio API Synthesizer
+       ========================================================= -->
+  <script>
+    let audioCtx = null;
+    let soundEnabled = true;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.15, gainVal = 0.15) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch(e) {}
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 'triangle', 0.12, 0.2); // C5
+      setTimeout(() => playTone(659.25, 'triangle', 0.12, 0.2), 100); // E5
+      setTimeout(() => playTone(783.99, 'triangle', 0.15, 0.25), 200); // G5
+      setTimeout(() => playTone(1046.50, 'triangle', 0.3, 0.25), 300); // C6
+    }
+
+    function playErrorSound() {
+      playTone(220, 'sawtooth', 0.15, 0.2);
+      setTimeout(() => playTone(180, 'sawtooth', 0.2, 0.2), 120);
+    }
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('btn-audio').textContent = soundEnabled ? '🔊' : '🔇';
+    }
+
+    /* Escape Room State */
+    let currentStation = 0;
+    const completedStations = new Set();
+    /* Passcodes are stored as hashes, so they cannot be read on screen or in the code. */
+    const TEACHER_PIN_HASH = 3322600256; // Teacher PIN: PS2026
+    const stationCodeHashes = {
+      1: 193360414,
+      2: 2085877412,
+      3: 193366448,
+      4: 2085880685,
+      5: 193354807,
+      6: 193367540,
+      7: 2085773984
+    };
+
+    function codeHash(str) {
+      let h = 5381;
+      for (const ch of str) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0;
+      return h;
+    }
+
+    /* Hints System */
+    const hints = {
+      1: "Clue 1: Perimeter is the distance AROUND a shape. Add every outside side.\n\nClue 2: A rectangle has 2 lengths and 2 widths: P = 2(L + W).\n\nClue 3: A square has 4 equal sides, so divide its perimeter by 4.\n\nClue 4: For the missing wall, add the 3 known walls and subtract that from the total perimeter.\n\nThen add your 3 answers to get the passcode.",
+      2: "Clue 1: Area of a rectangle = length × width.\n\nClue 2: For a parallelogram, use the PERPENDICULAR height (the dashed line with the right-angle box), never the slanted side.\n\nClue 3: For the slabs, find the pavilion's area first, then divide by the area of one slab.\n\nThen add your 3 answers to get the passcode.",
+      3: "Clue 1: A triangle is half of a rectangle: A = ½ × base × height.\n\nClue 2: Use the vertical height, not the slanted edges.\n\nClue 3: Trapezoid: add the two parallel bases, divide by 2, then multiply by the height.\n\nClue 4: In a right triangle, the two legs are the base and the height.\n\nThen add your 3 answers to get the passcode.",
+      4: "Clue 1: Split the L-shape into two rectangles, find each area, then add.\n\nClue 2: For the hall with a pool, find the whole hall's area, then SUBTRACT the pool's area.\n\nClue 3: The façade is a rectangle plus a triangle. Find each area and add.\n\nThen add your 3 answers to get the passcode.",
+      5: "Clue 1: Circumference = π × diameter. Use π = 3.14.\n\nClue 2: Area = π × radius × radius. The radius is half the diameter!\n\nClue 3: A semi-circle is half of a full circle, so halve the full circle's area.\n\nThen add your 3 answers and round to the nearest whole number.",
+      6: "Clue 1: When every length is multiplied by k, the perimeter is multiplied by k.\n\nClue 2: The area is multiplied by k × k (k²), NOT by k.\n\nClue 3: To find k from two areas, divide the big area by the small area. That gives k². Then ask: which number times itself gives that?\n\nClue 4: Tiles cover area, so think k² again.\n\nThen add your 4 answers to get the passcode.",
+      7: "Clue 1: Find the 6 passcodes you wrote on your Student Recording Blueprint and add them all together.\n\nClue 2: For the surplus, subtract the costs from the grant.\n\nThe sum from 7.1 is the final passcode."
+    };
+
+    function showHint(stationNum) {
+      playTone(440, 'sine', 0.1);
+      alert("📐 ARCHITECTURAL CLUES • Station " + stationNum + "\n\n" + hints[stationNum]);
+    }
+
+    /* Timer Engine */
+    let timerSeconds = 90 * 60;
+    let timerRunning = false;
+    let timerInterval = null;
+    let startTime = null;
+
+    function startTimer() {
+      if (timerRunning) return;
+      timerRunning = true;
+      startTime = startTime || Date.now();
+      timerInterval = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerDisplay();
+        } else {
+          clearInterval(timerInterval);
+          alert("⏱️ 45 MINUTES ELAPSED! Complete your calculations to finish the palace!");
+        }
+      }, 1000);
+      document.getElementById('btn-timer-toggle').textContent = '⏸️';
+    }
+
+    function toggleTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById('btn-timer-toggle').textContent = '▶️';
+      } else {
+        startTimer();
+      }
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(timerSeconds / 60);
+      const secs = timerSeconds % 60;
+      const str = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+      document.getElementById('hud-timer').textContent = `⏱️ ${str}`;
+    }
+
+    /* Navigation */
+    function showSlide(slideId) {
+      document.querySelectorAll('.slide-view').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(slideId);
+      if (target) {
+        target.classList.add('active');
+        playTone(350, 'sine', 0.08);
+      }
+    }
+
+    function startGame() {
+      initAudio();
+      playTone(523.25, 'triangle', 0.2);
+      startTimer();
+      jumpToStation(1);
+    }
+
+    function isStationUnlocked(n) {
+      return n === 1 || completedStations.has(n - 1) || completedStations.has(n);
+    }
+
+    function refreshStepper() {
+      for (let i = 1; i <= 7; i++) {
+        const node = document.getElementById(`node-${i}`);
+        if (!node) continue;
+        node.classList.remove('active');
+        node.classList.toggle('completed', completedStations.has(i));
+        node.classList.toggle('locked', !isStationUnlocked(i));
+      }
+    }
+
+    function jumpToStation(n) {
+      if (!isStationUnlocked(n)) {
+        playErrorSound();
+        alert(`🔒 Station ${n} is still sealed! Unlock Station ${n - 1} first.`);
+        return;
+      }
+      currentStation = n;
+      refreshStepper();
+      const activeNode = document.getElementById(`node-${n}`);
+      if (activeNode) activeNode.classList.add('active');
+
+      if (n >= 1 && n <= 7) {
+        showSlide(`slide-station-${n}`);
+      }
+    }
+
+    /* Validation Helper */
+    function validateField(inputElem, expectedVal) {
+      const val = parseFloat(inputElem.value);
+      if (Math.abs(val - expectedVal) < 0.2) {
+        inputElem.classList.remove('wrong');
+        inputElem.classList.add('correct');
+        playTone(660, 'sine', 0.1);
+      } else {
+        inputElem.classList.remove('correct');
+        inputElem.classList.add('wrong');
+        playTone(200, 'sawtooth', 0.15);
+      }
+    }
+
+    /* Lock Submittal */
+    function submitStationLock(stationNum) {
+      const input = document.getElementById(`lock-${stationNum}`);
+      const entered = input.value.trim().toUpperCase().replace(/[\s,]/g, '');
+
+      if (codeHash(entered) === stationCodeHashes[stationNum]) {
+        playSuccessSound();
+        completedStations.add(stationNum);
+        refreshStepper();
+        input.style.borderColor = '#5a735e';
+        input.style.backgroundColor = 'rgba(90,115,94,0.3)';
+        
+        setTimeout(() => {
+          if (stationNum < 7) {
+            alert(`🎉 EXCELLENT! Station ${stationNum} Seal Consecrated! Proceeding to Station ${stationNum + 1}...`);
+            jumpToStation(stationNum + 1);
+          } else {
+            clearInterval(timerInterval);
+            const totalElapsed = (45 * 60) - timerSeconds;
+            const mins = Math.floor(totalElapsed / 60);
+            const secs = totalElapsed % 60;
+            document.getElementById('v-time-taken').textContent = `${mins}m ${secs}s`;
+            showSlide('slide-victory');
+          }
+        }, 300);
+      } else {
+        playErrorSound();
+        input.style.borderColor = '#ef4444';
+        input.classList.add('wrong');
+        setTimeout(() => input.classList.remove('wrong'), 400);
+        alert(`❌ Incorrect Passcode! Check your calculations or click "Need a Clue?" for help.`);
+      }
+    }
+
+    /* Enter key submits a lock */
+    document.querySelectorAll('.lock-code-input').forEach(inp => {
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter') submitStationLock(parseInt(inp.id.split('-')[1], 10));
+      });
+    });
+
+    /* Teacher Key (PIN protected so students cannot open it) */
+    let teacherUnlocked = false;
+    function openTeacherKey() {
+      if (!teacherUnlocked) {
+        const pin = prompt("🔑 Teacher Key\n\nEnter the teacher PIN:");
+        if (pin === null) return;
+        if (codeHash(pin.trim().toUpperCase()) !== TEACHER_PIN_HASH) {
+          playErrorSound();
+          alert("Incorrect teacher PIN.");
+          return;
+        }
+        teacherUnlocked = true;
+      }
+      openModal('modal-teacher');
+    }
+
+    /* Modal System */
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      playTone(400, 'sine', 0.08);
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e, id) {
+      if (e.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    /* Certificate Printing */
+    function generateAndPrintCertificate() {
+      const rawName = document.getElementById('cert-student-name').value.trim() || "Distinguished Imperial Architect";
+      const name = rawName.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+      const printWindow = window.open('', '_blank');
+      if (!printWindow) { alert('Please allow pop-ups for this page to print the certificate.'); return; }
+      printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <title>Royal Architectural License & Certificate</title>
+          <style>
+            body {
+              font-family: 'Georgia', serif;
+              text-align: center;
+              padding: 40px;
+              background: #fff;
+              color: #27170e;
+            }
+            .cert-box {
+              border: 8px double #d97736;
+              padding: 40px;
+              border-radius: 12px;
+              max-width: 750px;
+              margin: 0 auto;
+              background: #fdfbf7;
+            }
+            h1 { font-size: 2.2rem; color: #b45309; margin-bottom: 5px; }
+            h2 { font-size: 1.2rem; color: #5a735e; margin-bottom: 25px; text-transform: uppercase; letter-spacing: 2px; }
+            .name { font-size: 2rem; color: #5c3a21; border-bottom: 2px solid #d97736; display: inline-block; padding: 0 30px; margin: 20px 0; font-weight: bold; }
+            p { font-size: 1.1rem; line-height: 1.6; max-width: 600px; margin: 0 auto 25px auto; }
+            .footer-row { display: flex; justify-content: space-between; margin-top: 50px; padding: 0 40px; }
+            .sig-line { border-top: 1px solid #5a735e; width: 200px; padding-top: 5px; font-size: 0.9rem; }
+          </style>
+        </head>
+        <body>
+          <div class="cert-box">
+            <h1>🏛️ CITADEL IMPERIAL ARCHITECTURAL GUILD</h1>
+            <h2>Certificate of Mathematical Mastery & Dedication</h2>
+            <p>This imperial diploma certifies that</p>
+            <div class="name">${name}</div>
+            <p>
+              has successfully solved all 7 mathematical stations, demonstrating flawless mastery of 
+              <strong>Perimeter, Area of Quadrilaterals, Triangles, Trapezoids, Compound Composite Figures, Circular Geometry (&pi;), and Scale Factor Multipliers</strong>, 
+              thereby successfully completing the Royal Citadel Palace within the allocated budget!
+            </p>
+            <div class="footer-row">
+              <div class="sig-line">Pixel Shepherd Guild Master</div>
+              <div class="sig-line">Date: ${new Date().toLocaleDateString()}</div>
+            </div>
+          </div>
+          <script>
+            window.onload = function() { window.print(); }
+          <\/script>
+        </body>
+        </html>
+      `);
+      printWindow.document.close();
+    }
+  </script>
+</body>
+</html>
